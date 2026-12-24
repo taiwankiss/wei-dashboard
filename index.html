@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WD</title>
-<link rel="icon" href="Dashboard_icon.png" type="image/png">
-<link rel="apple-touch-icon" href="Dashboard_icon.png">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Sora:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
@@ -864,11 +864,11 @@
       '</svg>';
     }).join("");
     var circ = 2*Math.PI*300, dash = 1.2, gap = circ/N-dash;
-    var labIdx = [0, Math.round(N/4), Math.round(N/2), Math.round(3*N/4), N-1];
+    var labIdx = [0, Math.round(N/4), Math.round(N/2), Math.round(3*N/4), N-1].filter(function(i){ return i>0 || N<=30; });   // 起始日期緊鄰 TODAY，天數多時會疊在一起，就不寫
     var labels = labIdx.map(function(i){
       var a = segAngles(i, N), p = pt(C, 326, a[2]), last = i===N-1;
       return '<text x="'+r1(p[0])+'" y="'+r1(p[1])+'" text-anchor="middle" dominant-baseline="middle" '+
-        'font-family="JetBrains Mono,monospace" font-size="11" fill="'+(last?"#FFFFFF":"rgba(238,234,248,.45)")+'">'+
+        'font-family="JetBrains Mono,monospace" font-size="15" fill="'+(last?"#FFFFFF":"rgba(238,234,248,.75)")+'">'+
         (last ? "TODAY" : esc(md(dates[i])))+'</text>';
     }).join("");
     var ta = segAngles(N-1, N)[2], t1 = pt(C,108,ta), t2 = pt(C,296,ta);
